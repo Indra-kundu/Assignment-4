@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-[#F8FAFC]">
+
+    <header class="w-[80%] mx-auto mt-12">
+        <h1 class="text-4xl font-bold text-[#002C5C]  mb-10">Job Application Tracker</h1>
+        <div class="grid grid-cols-3 gap-3 ">
+            <div class="p-4 bg-[#FFFFFF]">
+                <p class="text-[#323B49]">Total</p>
+                <p class="text-[#002C5C] text-2xl font-bold" id="Total">8</p>
+            </div>
+            <div class="p-4 bg-[#FFFFFF]">
+                <p class="text-[#323B49]">Interview</p>
+                <p class="text-[#10B981]  text-2xl font-bold" id="Interview">0</p>
+            </div>
+            <div class="p-4 bg-[#FFFFFF]">
+                <p class="text-[#323B49]">Rejected</p>
+                <p class="text-[#EF4444]  text-2xl font-bold" id="Rejected">0</p>
+            </div>
+        </div>
+    </header>
+    <hr class="my-6">
+
+    <main class="w-[80%] mx-auto mt-12">
+        <div class="flex justify-between mb-5">
+            <h3 class="text-[#002C5C] text-xl font-bold">Available Jobs</h3>
+            <p><span id="available-count">6</span> jobs</p>
+        </div>
+
+        <div class="">
+            <button onclick="toggleStyle('allBtn')" class="bg-[#3B82F6] text-[#FFFFFF] px-5 py-2 mr-4"
+                id="allBtn">All</button>
+            <button onclick="toggleStyle('interviewBtn')" class="bg-[#FFFFFF] text-[#323B49] px-5 py-2 mr-4 "
+                id="interviewBtn">Interview</button>
+            <button onclick="toggleStyle('rejectedBtn')" class="bg-[#FFFFFF] text-[#323B49] px-5 py-2"
+                id="rejectedBtn">Rejected</button>
+        </div>
+
+        <section id="filtered-section" class="hidden">
+
+        </section>
+
+        <section id="all-card" class="mt-8">
+
+            <div
+                class="card flex flex-row justify-between items-start bg-[#FFFFFF] mb-4 p-8 rounded-xl shadow-xs border border-slate-100 relative">
+
+                <div class="space-y-5 ">
+                    <div>
+                        <p class="workPlace text-[#002C5C] text-2xl font-bold">Mobile First Corp</p>
+                        <p class="jobName text-[#323B49]">React Native Developer</p>
+                    </div>
+                    <div>
+                        <p class=" salary text-[#323B49]">Remote
+                            •
+                            Full-time
+                            •
+                            $130,000 - $175,000</p>
+                    </div>
+                    <div>
+                        <p class="btn btn-soft btn-secondary apply">Not Applied</p>
+                        <p class="note text-[#323B49]">Build cross-platform mobile applications using React Native. Work
+                            on
+                            products used by
+                            millions of users worldwide.</p>
+                    </div>
+                    <div>
+                        <button class="interview-btn btn btn-outline btn-success">Interview</button>
+                        <button class="rejected-btn btn btn-outline btn-error">Rejected</button>
+                    </div>
+                </div>
+                <div>
+                    <button class="delete-btn btn btn-circle btn-ghost text-error btn-sm">
+                        <i class="fa-regular fa-trash-can text-lg pointer-events-none"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="card flex flex-row justify-between items-start bg-[#FFFFFF] mb-4 p-8 rounded-xl shadow-xs border border-slate-100 relative">
+                <div class="space-y-5 ">
+                    <div>
+                        <p class="workPlace text-[#002C5C] text-2xl font-bold">WebFlow Agency</p>
+                        <p class=" jobName text-[#323B49]">Web Designer & Developer</p>
+                    </div>
+                    <div>
+                        <p class="salary text-[#323B49]">Los Angeles, CA
+                            •
+                            Part-time
+                            •
+                            $80,000 - $120,000</p>
+                    </div>
+                    <div>
+                        <p class="btn btn-soft btn-secondary apply">Not Applied</p>
+                        <p class="note text-[#323B49]">Create stunning web experiences for high-profile clients. Must
+                            have
+                            portfolio and experience
+                            with modern web design trends.</p>
+                    </div>
+                    <div>
+                        <button class="interview-btn btn btn-outline btn-success">Interview</button>
+                        <button class="rejected-btn btn btn-outline btn-error">Rejected</button>
+                    </div>
+                </div>
+
+                <div>
+                    <button class="delete-btn btn btn-circle btn-ghost text-error btn-sm">
+                        <i class="fa-regular fa-trash-can text-lg pointer-events-none"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="card flex flex-row justify-between items-start bg-[#FFFFFF] mb-4 p-8 rounded-xl shadow-xs border border-slate-100 relative">
+
+                <div class="space-y-5 ">
+                    <div>
+                        <p class=" workPlace text-[#002C5C] text-2xl font-bold">DataViz Solutions</p>
+                        <p class="jobName text-[#323B49]">Data Visualization Specialist</p>
+                    </div>
+                    <div>
+                        <p class="salary text-[#323B49]">Boston, MA
+                            •
+                            Full-time
+                            •
+                            $125,000 - $165,000</p>
+                    </div>
+                    <div>
+                        <p class="btn btn-soft btn-secondary apply">Not Applied</p>
+                        <p class="note text-[#323B49]">Transform complex data into compelling visualizations. Required
+                            skills: D3.js, React, and
+                            strong analytical thinking.
+                        </p>
+                    </div>
+                    <div>
+                        <button class="interview-btn btn btn-outline btn-success">Interview</button>
+                        <button class="rejected-btn btn btn-outline btn-error">Rejected</button>
+                    </div>
+                </div>
+
+                <div>
+                    <button class="delete-btn btn btn-circle btn-ghost text-error btn-sm">
+                        <i class="fa-regular fa-trash-can text-lg pointer-events-none"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="card flex flex-row justify-between items-start bg-[#FFFFFF] mb-4 p-8 rounded-xl shadow-xs border border-slate-100 relative">
+
+                <div class="space-y-5 ">
+                    <div>
+                        <p class="workPlace text-[#002C5C] text-2xl font-bold">CloudFirst Inc</p>
+                        <p class="jobName text-[#323B49]">Backend Developer</p>
+                    </div>
+                    <div>
+                        <p class="salary text-[#323B49]">Seattle, WA
+                            •
+                            Full-time
+                            •
+                            $140,000 - $190,000</p>
+                    </div>
+                    <div>
+                        <p class="btn btn-soft btn-secondary apply">Not Applied</p>
+                        <p class="note text-[#323B49]">Design and maintain scalable backend systems using Python and
+                            AWS.
+                            Work with modern DevOps
+                            practices and cloud infrastructure.</p>
+                    </div>
+                    <div>
+                        <button class="interview-btn btn btn-outline btn-success">Interview</button>
+                        <button class="rejected-btn btn btn-outline btn-error">Rejected</button>
+                    </div>
+                </div>
+
+                <div>
+                    <button class="delete-btn btn btn-circle btn-ghost text-error btn-sm">
+                        <i class="fa-regular fa-trash-can text-lg pointer-events-none"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="card flex flex-row justify-between items-start bg-[#FFFFFF] mb-4 p-8 rounded-xl shadow-xs border border-slate-100 relative">
+
+                <div class="space-y-5 ">
+                    <div>
+                        <p class="workPlace text-[#002C5C] text-2xl font-bold">Innovation Labs</p>
+                        <p class="jobName text-[#323B49]">UI/UX Engineer</p>
+                    </div>
+                    <div>
+                        <p class=" salary text-[#323B49]">Austin, TX
+                            •
+                            Full-time
+                            •
+                            $110,000 - $150,000</p>
+                    </div>
+                    <div>
+                        <p class="btn btn-soft btn-secondary apply">Not Applied</p>
+                        <p class="note text-[#323B49]">Create beautiful and functional user interfaces for our suite of
+                            products. Strong design
+                            skills and frontend development expertise required.</p>
+                    </div>
+                    <div>
+                        <button class="interview-btn btn btn-outline btn-success">Interview</button>
+                        <button class="rejected-btn btn btn-outline btn-error">Rejected</button>
+                    </div>
+                </div>
+
+                <div>
+                    <button class="delete-btn btn btn-circle btn-ghost text-error btn-sm">
+                        <i class="fa-regular fa-trash-can text-lg pointer-events-none"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="card flex flex-row justify-between items-start bg-[#FFFFFF] mb-4 p-8 rounded-xl shadow-xs border border-slate-100 relative">
+
+                <div class="space-y-5">
+                    <div>
+                        <p class=" workPlace text-[#002C5C] text-2xl font-bold">MegaCorp Solutions</p>
+                        <p class="jobName text-[#323B49]">JavaScript Developer</p>
+                    </div>
+                    <div>
+                        <p class="salary text-[#323B49]">New York, NY
+                            •
+                            Full-time
+                            •
+                            $130,000 - $170,00</p>
+                    </div>
+                    <div>
+                        <p class="btn btn-soft btn-secondary apply">Not Applied</p>
+                        <p class="note text-[#323B49]">Build enterprise applications with JavaScript and modern
+                            frameworks.
+                            We offer competitive
+                            compensation, health insurance, and professional development opportunities.</p>
+                    </div>
+                    <div>
+                        <button class="interview-btn btn btn-outline btn-success">Interview</button>
+                        <button class="rejected-btn btn btn-outline btn-error">Rejected</button>
+                    </div>
+                </div>
+
+                <div>
+                    <button class="delete-btn btn btn-circle btn-ghost text-error btn-sm">
+                        <i class="fa-regular fa-trash-can text-lg pointer-events-none"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
